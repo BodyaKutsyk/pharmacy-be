@@ -82,6 +82,7 @@ export class CustomerController {
       const target: typeof customer = { ...customer, ...updateCustomerDto };
       const { pharmacistId, ...updatedCustomer } = entityDiff(customer, target);
       await this.customerService.patch({ id: customer.id, ...updatedCustomer });
+      res.sendStatus(HttpStatus.OK).send();
     } catch {
       res.status(HttpStatus.BAD_REQUEST).send();
     }
